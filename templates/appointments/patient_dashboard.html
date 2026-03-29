@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .title {
+        color: #1e293b;
+        margin-bottom: 20px;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        padding: 20px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .btn-custom {
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+        transform: scale(1.05);
+    }
+
+    table {
+        background: rgba(255,255,255,0.85);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #4f46e5;
+        color: white;
+    }
+
+    tbody tr:hover {
+        background: rgba(99,102,241,0.1);
+    }
+
+    .mini-card {
+        background: rgba(255,255,255,0.7);
+        border-radius: 10px;
+        padding: 10px;
+        margin-top: 5px;
+        font-size: 13px;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<h2 class="title">Patient Dashboard</h2>
+
+<a href="{% url 'medical_history' %}" class="btn btn-info btn-custom mb-2">
+    Medical History
+</a>
+
+<a href="{% url 'book_appointment' %}" class="btn btn-primary btn-custom mb-3">
+    Book Appointment
+</a>
+
+<!-- ✅ APPOINTMENTS -->
+<div class="glass-card mb-4">
+
+    <h5 class="mb-3">Your Appointments</h5>
+
+    {% if appointments %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Prescription</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.doctor.username }}</td>
+                <td>{{ appointment.date }}</td>
+                <td>{{ appointment.time }}</td>
+
+                <td>
+                    <span class="badge 
+                        {% if appointment.status == 'pending' %} bg-warning
+                        {% elif appointment.status == 'completed' %} bg-success
+                        {% elif appointment.status == 'cancelled' %} bg-danger
+                        {% endif %}
+                    ">
+                        {{ appointment.status }}
+                    </span>
+                </td>
+
+                <td>
+                    {% if appointment.prescription %}
+                        
+                        <a href="#" class="btn btn-info btn-sm btn-custom">View</a>
+
+                        <div class="mini-card">
+                            <strong>Medicine:</strong> {{ appointment.prescription.medicine }} <br>
+                            <strong>Notes:</strong> {{ appointment.prescription.notes }}
+                        </div>
+
+                    {% else %}
+                        <span class="text-muted">No Prescription</span>
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No appointments yet.</p>
+    {% endif %}
+
+</div>
+
+<!-- ✅ BILLS -->
+<div class="glass-card">
+
+    <h5 class="mb-3">Your Bills</h5>
+
+    {% if bills %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Amount</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for bill in bills %}
+            <tr>
+                <td>{{ bill.total_amount }}</td>
+                <td>{{ bill.description }}</td>
+
+                <td>
+                    <span class="badge 
+                        {% if bill.status == 'pending' %} bg-warning
+                        {% else %} bg-success
+                        {% endif %}
+                    ">
+                        {{ bill.status }}
+                    </span>
+                </td>
+
+                <td>
+                    {% if bill.status == 'pending' %}
+                        <a href="{% url 'pay_bill' bill.id %}" class="btn btn-success btn-sm btn-custom">
+                            Pay
+                        </a>
+                    {% else %}
+                        <span class="text-success">Paid</span>
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No bills yet</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

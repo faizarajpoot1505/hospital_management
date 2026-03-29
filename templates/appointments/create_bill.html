@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Create Bill</h2>
+
+<div class="card p-4" style="max-width: 500px;">
+<form method="POST">
+    {% csrf_token %}
+    {{ form.errors }}
+
+    <!-- Description -->
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        {{ form.description }}
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Generate Bill
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}

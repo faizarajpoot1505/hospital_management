@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        padding: 25px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .title {
+        color: #1e293b;
+        margin-bottom: 20px;
+    }
+
+    .btn-custom {
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+        transform: scale(1.05);
+    }
+
+    table {
+        background: rgba(255,255,255,0.8);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #4f46e5;
+        color: white;
+    }
+
+    tbody tr:hover {
+        background: rgba(99,102,241,0.1);
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<h2 class="title">Doctor Dashboard</h2>
+
+<a href="{% url 'reports' %}" class="btn btn-dark btn-custom mb-3">
+    View Reports
+</a>
+
+<div class="glass-card">
+
+    <h5 class="mb-3">Patient Appointments</h5>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.patient.username }}</td>
+                <td>{{ appointment.date }}</td>
+                <td>{{ appointment.time }}</td>
+
+                <td>
+                    <a href="{% url 'add_prescription' appointment.id %}" class="btn btn-primary btn-sm btn-custom">
+                        {% if appointment.prescription %}
+                            Edit
+                        {% else %}
+                            Add
+                        {% endif %}
+                    </a>
+
+                    <a href="{% url 'mark_completed' appointment.id %}" class="btn btn-success btn-sm btn-custom">
+                        Complete
+                    </a>
+
+                    <a href="{% url 'cancel_appointment' appointment.id %}" class="btn btn-danger btn-sm btn-custom">
+                        Cancel
+                    </a>
+
+                    <a href="{% url 'create_bill' appointment.id %}" class="btn btn-warning btn-sm btn-custom">
+                        Bill
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .title {
+        color: #1e293b;
+        margin-bottom: 20px;
+    }
+
+    .glass-card {
+        max-width: 500px;
+        margin: auto;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        padding: 25px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    label {
+        font-weight: 500;
+        margin-bottom: 5px;
+        color: #334155;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        margin-top: 5px;
+        background: rgba(255,255,255,0.9);
+        transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 8px rgba(99,102,241,0.3);
+        outline: none;
+    }
+
+    .btn-custom {
+        width: 100%;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+        transform: scale(1.03);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    .error {
+        color: red;
+        font-size: 14px;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<h2 class="title text-center">Book Appointment</h2>
+
+<div class="glass-card">
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.non_field_errors }}
+
+    <div class="mb-3">
+        <label>Doctor</label>
+        {{ form.doctor }}
+    </div>
+
+    <div class="mb-3">
+        <label>Date</label>
+        {{ form.date }}
+    </div>
+
+    <div class="mb-3">
+        <label>Time</label>
+        {{ form.time }}
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-custom">
+        Book Appointment
+    </button>
+</form>
+
+</div>
+
+{% endblock %}
