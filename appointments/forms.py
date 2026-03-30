@@ -44,7 +44,7 @@ class AppointmentForm(forms.ModelForm):
 class PrescriptionForm(forms.ModelForm):
     class Meta:
         model = Prescription
-        fields = ['medicines', 'notes']
+        fields = ['medicine', 'notes']
         
 
 class BillForm(forms.ModelForm):

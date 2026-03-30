@@ -10,7 +10,7 @@
 
     .title {
         color: #1e293b;
-        margin-bottom: 25px;
+        margin-bottom: 10px;
     }
 
     .glass-card {
@@ -41,7 +41,6 @@
         color: #1e293b;
     }
 
-    /* Color accents */
     .blue { border-left: 5px solid #4f46e5; }
     .green { border-left: 5px solid #22c55e; }
     .yellow { border-left: 5px solid #f59e0b; }
@@ -60,6 +59,12 @@
 </style>
 
 <h2 class="title">Reports Dashboard</h2>
+
+<div class="mb-3">
+    <a href="{% url 'doctor_appointments' %}" class="btn btn-outline-secondary btn-sm">
+        ← Back to Dashboard
+    </a>
+</div>
 
 <div class="row g-4">
 

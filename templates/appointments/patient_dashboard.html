@@ -46,14 +46,6 @@
         background: rgba(99,102,241,0.1);
     }
 
-    .mini-card {
-        background: rgba(255,255,255,0.7);
-        border-radius: 10px;
-        padding: 10px;
-        margin-top: 5px;
-        font-size: 13px;
-    }
-
     @keyframes fadeIn {
         from {
             opacity: 0;
@@ -76,116 +68,160 @@
     Book Appointment
 </a>
 
-<!-- ✅ APPOINTMENTS -->
+<!-- APPOINTMENTS -->
 <div class="glass-card mb-4">
 
-    <h5 class="mb-3">Your Appointments</h5>
+<h5 class="mb-3">Your Appointments</h5>
 
-    {% if appointments %}
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Doctor</th>
-                <th>Date</th>
-                <th>Time</th>
-                <th>Status</th>
-                <th>Prescription</th>
-            </tr>
-        </thead>
+{% if appointments %}
+<table class="table">
 
-        <tbody>
-            {% for appointment in appointments %}
-            <tr>
-                <td>{{ appointment.doctor.username }}</td>
-                <td>{{ appointment.date }}</td>
-                <td>{{ appointment.time }}</td>
+<thead>
+<tr>
+<th>Doctor</th>
+<th>Date</th>
+<th>Time</th>
+<th>Status</th>
+<th>Prescription</th>
+</tr>
+</thead>
 
-                <td>
-                    <span class="badge 
-                        {% if appointment.status == 'pending' %} bg-warning
-                        {% elif appointment.status == 'completed' %} bg-success
-                        {% elif appointment.status == 'cancelled' %} bg-danger
-                        {% endif %}
-                    ">
-                        {{ appointment.status }}
-                    </span>
-                </td>
+<tbody>
 
-                <td>
-                    {% if appointment.prescription %}
-                        
-                        <a href="#" class="btn btn-info btn-sm btn-custom">View</a>
+{% for appointment in appointments %}
+<tr>
 
-                        <div class="mini-card">
-                            <strong>Medicine:</strong> {{ appointment.prescription.medicine }} <br>
-                            <strong>Notes:</strong> {{ appointment.prescription.notes }}
-                        </div>
+<td>{{ appointment.doctor.username }}</td>
+<td>{{ appointment.date }}</td>
+<td>{{ appointment.time }}</td>
 
-                    {% else %}
-                        <span class="text-muted">No Prescription</span>
-                    {% endif %}
-                </td>
+<td>
+<span class="badge
+{% if appointment.status == 'pending' %} bg-warning
+{% elif appointment.status == 'completed' %} bg-success
+{% elif appointment.status == 'cancelled' %} bg-danger
+{% endif %}">
+{{ appointment.status }}
+</span>
+</td>
 
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    {% else %}
-        <p>No appointments yet.</p>
-    {% endif %}
+<td>
+
+{% if appointment.prescription %}
+
+<button class="btn btn-info btn-sm"
+onclick="togglePrescription({{ appointment.id }})">
+View
+</button>
+
+<div id="prescription{{ appointment.id }}" style="display:none; margin-top:10px;">
+
+<strong>Medicine:</strong>
+{{ appointment.prescription.medicine|default:"Not added" }}
+
+<br>
+
+<strong>Notes:</strong>
+{{ appointment.prescription.notes|default:"No notes" }}
 
 </div>
 
-<!-- ✅ BILLS -->
+{% else %}
+
+<span class="text-muted">No Prescription</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+
+{% else %}
+
+<p>No appointments yet.</p>
+
+{% endif %}
+
+</div>
+
+
+<!-- BILLS -->
 <div class="glass-card">
 
-    <h5 class="mb-3">Your Bills</h5>
+<h5 class="mb-3">Your Bills</h5>
 
-    {% if bills %}
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Amount</th>
-                <th>Description</th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
+{% if bills %}
 
-        <tbody>
-            {% for bill in bills %}
-            <tr>
-                <td>{{ bill.total_amount }}</td>
-                <td>{{ bill.description }}</td>
+<table class="table">
 
-                <td>
-                    <span class="badge 
-                        {% if bill.status == 'pending' %} bg-warning
-                        {% else %} bg-success
-                        {% endif %}
-                    ">
-                        {{ bill.status }}
-                    </span>
-                </td>
+<thead>
+<tr>
+<th>Amount</th>
+<th>Description</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
 
-                <td>
-                    {% if bill.status == 'pending' %}
-                        <a href="{% url 'pay_bill' bill.id %}" class="btn btn-success btn-sm btn-custom">
-                            Pay
-                        </a>
-                    {% else %}
-                        <span class="text-success">Paid</span>
-                    {% endif %}
-                </td>
+<tbody>
 
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-    {% else %}
-        <p>No bills yet</p>
-    {% endif %}
+{% for bill in bills %}
+<tr>
+
+<td>{{ bill.total_amount }}</td>
+<td>{{ bill.description }}</td>
+
+<td>
+<span class="badge
+{% if bill.status == 'pending' %} bg-warning
+{% else %} bg-success
+{% endif %}">
+{{ bill.status }}
+</span>
+</td>
+
+<td>
+{% if bill.status == 'pending' %}
+<a href="{% url 'pay_bill' bill.id %}"
+class="btn btn-success btn-sm btn-custom">
+Pay
+</a>
+{% else %}
+<span class="text-success">Paid</span>
+{% endif %}
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+
+{% else %}
+
+<p>No bills yet</p>
+
+{% endif %}
 
 </div>
+
+
+<script>
+function togglePrescription(id) {
+
+let box = document.getElementById("prescription" + id);
+
+if (box.style.display === "none") {
+box.style.display = "block";
+} else {
+box.style.display = "none";
+}
+
+}
+</script>
 
 {% endblock %}

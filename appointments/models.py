@@ -20,8 +20,8 @@ class Appointment(models.Model):
 
 class Prescription(models.Model):
     appointment = models.OneToOneField(Appointment, on_delete=models.CASCADE)
-    medicines = models.TextField()
-    notes = models.TextField()
+    medicine = models.CharField(max_length=200)
+    notes = models.TextField(blank=True)
 
     def __str__(self):
         return f"Prescription for {self.appointment}"
